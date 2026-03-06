@@ -1,0 +1,16 @@
+.SlideNum-bg {
+  background: #d6deea;
+  color: #686868;
+  border-radius: 50%;
+  font-size: 13px;
+}
+
+.slideCard {
+  background-color: white;
+}
+
+.slideCard :hover {
+  transition: 0.5s;
+  background-color: #e6e6e6;
+  cursor: pointer;
+}

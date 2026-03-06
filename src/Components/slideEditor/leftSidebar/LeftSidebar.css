@@ -1,0 +1,31 @@
+.leftsidebar-btn {
+  background-color: #cecece;
+  width: 130px;
+  color: #4d4d4d;
+  font-size: 18px;
+  border: none;
+  padding: 5px;
+  border-radius: 5px;
+}
+
+.leftsidebar-btn:hover {
+  background-color: #a5bfe5;
+  transition: 0.5s;
+}
+.selected-btn {
+  background-color: #a5bfe5 !important;
+  /* color: white !important;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); */
+}
+.text-controls {
+  background-color: #cecece;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.add-btn {
+  background-color: rgb(40, 51, 91);
+  border: none;
+  border-radius: 5px;
+  padding: 5px 0px;
+}
