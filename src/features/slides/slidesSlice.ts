@@ -5,18 +5,40 @@ import {
 } from "@reduxjs/toolkit";
 import { slideService } from "../../services/slideService";
 
-// تحديث الـ Thunk لاستقبال الـ Headers
+// export const fetchSlides = createAsyncThunk(
+//   "slides/fetchAll",
+//   async (params: { page?: number; name?: string }, { rejectWithValue }) => {
+//     try {
+//       // نستخدم axios مباشرة من خلال السيرفس للحصول على الـ full response
+//       const response = await slideService.fetchSlidesExtended(params);
+
+//       return {
+//         data: response.data,
+//         // سحب إجمالي العناصر من Header المتصفح (json-server يرسلها في x-total-count)
+//         totalCount: Number(response.headers["x-total-count"]) || 0,
+//         page: params.page || 1,
+//       };
+//     } catch (error: any) {
+//       const message = error.response?.data?.message || "Failed to fetch slides";
+//       return rejectWithValue(message);
+//     }
+//   },
+// );
 export const fetchSlides = createAsyncThunk(
   "slides/fetchAll",
-  async (params: { page?: number; name?: string }, { rejectWithValue }) => {
+  async (
+    params: { page?: number; limit?: number; name?: string },
+    { rejectWithValue },
+  ) => {
     try {
-      // نستخدم axios مباشرة من خلال السيرفس للحصول على الـ full response
+      // إذا كنت تريد جلب الكل، لا ترسل page و limit في الـ Sidebar
       const response = await slideService.fetchSlidesExtended(params);
 
       return {
         data: response.data,
-        // سحب إجمالي العناصر من Header المتصفح (json-server يرسلها في x-total-count)
-        totalCount: Number(response.headers["x-total-count"]) || 0,
+        // x-total-count مهم جداً للـ Pagination لو شغالين بيه
+        totalCount:
+          Number(response.headers["x-total-count"]) || response.data.length,
         page: params.page || 1,
       };
     } catch (error: any) {
@@ -25,7 +47,6 @@ export const fetchSlides = createAsyncThunk(
     }
   },
 );
-
 interface SlidesState {
   list: any[];
   loading: boolean;

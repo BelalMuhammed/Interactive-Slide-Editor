@@ -13,16 +13,21 @@ export const slideService = {
     return response.data;
   },
 
-  fetchSlidesExtended: async (params: { page?: number; name?: string }) => {
+ 
+
+  fetchSlidesExtended: async (params: {
+    page?: number;
+    limit?: number;
+    name?: string;
+  }) => {
     const response = await api.get("/slides-of-designer", {
       params: {
-        _page: params.page || 1,
-        _limit: 5, // عدد العناصر في كل صفحة
-        q: params.name || undefined, // البحث
+        // نبعت الباراميترز فقط لو ليها قيمة
+        _page: params.page || undefined,
+        _limit: params.limit || undefined,
+        name_like: params.name || undefined, // name_like أفضل من q للبحث في الحقول المحددة
       },
     });
-
-    // بنرجع الـ response كامل عشان الـ Header اللي اسمه x-total-count
     return response;
   },
 

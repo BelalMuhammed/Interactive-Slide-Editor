@@ -23,32 +23,6 @@
   border-radius: 50%;
 }
 
-/* .custom-context-menu {
-  position: fixed; 
-  background: white;
-  min-width: 120px;
-  z-index: 10000;
-  border-radius: 8px;
-  padding: 5px 0;
-  font-size: 14px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-}
-
-.menu-item {
-  padding: 8px 15px;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.menu-item:hover {
-  background-color: #f8f9fa;
-}
-
-.menu-item.disabled {
-  color: #ccc;
-  pointer-events: none;
-} */
-
 .menu-item {
   display: flex;
   align-items: center;

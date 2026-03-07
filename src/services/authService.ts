@@ -1,24 +1,3 @@
-// import api from "../api/axiosConfig";
-
-// export const login = async (credentials: { email: string; password: any }) => {
-//   const response = await api.post(`/login`, credentials);
-
-//   if (response.data.status === "success" && response.data.token) {
-//     localStorage.setItem("token", response.data.token);
-
-//     localStorage.setItem("user", JSON.stringify(response.data.user));
-
-//     return response.data;
-//   }
-
-//   return response.data;
-// };
-
-// export const logout = () => {
-//   localStorage.removeItem("token");
-//   localStorage.removeItem("user");
-// };
-
 import api from "../api/axiosConfig";
 
 export const login = async (credentials: { email: string; password: any }) => {

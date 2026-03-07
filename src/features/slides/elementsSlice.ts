@@ -23,7 +23,7 @@ interface ElementsState {
 
 const initialState: ElementsState = {
   items: [],
-  backgroundUrl: "https://picsum.photos/800/500",
+  backgroundUrl: "",
 };
 
 const elementsSlice = createSlice({
@@ -69,6 +69,15 @@ const elementsSlice = createSlice({
       state.items = action.payload.items;
       state.backgroundUrl = action.payload.background;
     },
+    updateFontSize: (
+      state,
+      action: PayloadAction<{ id: string | number; fontSize: number }>,
+    ) => {
+      const item = state.items.find((el) => el.id === action.payload.id);
+      if (item) {
+        item.font_size = action.payload.fontSize;
+      }
+    },
   },
 });
 
@@ -79,6 +88,7 @@ export const {
   updateElementSize,
   deleteElement,
   setSlideContent,
+  updateFontSize,
 } = elementsSlice.actions;
 
 export default elementsSlice.reducer;

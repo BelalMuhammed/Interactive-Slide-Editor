@@ -1,51 +1,45 @@
 
+
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import './App.css'
 import Login from './Pages/auth/Login/Login'
 import ResetPassword from './Pages/auth/ResetPassword/ResetPassword'
 import SlideEditor from './Pages/SlideEditor/SlideEditor'
 import SlideList from './Pages/SlideList/SlideList'
-import Navbar from './Components/Navbar/Navbar';
+import PublicRoute from './Routes/PublicRoute';
+import ProtectedRoute from './Routes/ProtectedRoute';
+import { Toaster } from 'react-hot-toast';
+
 
 
 function App() {
-
-
   return (
     <>
 
- 
-
-
-<Router>
+    <Toaster position="bottom-right" reverseOrder={false} />
+     <Router>
       <Routes>
-        {/* صفحات الـ Auth (بدون Navbar) */}
-        <Route path="/login" element={<Login />} />
-        <Route path="/reset-password" element={<ResetPassword />} />
-<Route path="/SlideEditor/:id" element={ <> <Navbar /> <SlideEditor /> </> } />
+       
+        <Route element={<PublicRoute />}>
+          <Route path="/login" element={<Login />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
+        </Route>
 
-        {/* صفحات الداشبورد (مع Navbar) */}
-        <Route 
-          path="/slides" 
-          element={ 
-            <>
-              <Navbar />
-              <SlideList />
-            </>
-
-            
-          } 
+     
+        <Route element={<ProtectedRoute />}>
+          <Route path="/slides" element={<><SlideList /></>} />
+          <Route path="/SlideEditor/:id" element={<><SlideEditor /></>} />
           
-        />
+          <Route path="/" element={<Navigate to="/slides" replace />} />
+        </Route>
 
-        {/* تحويل أي مسار غير معروف لصفحة اللوجن */}
-        <Route path="/" element={<Navigate to="/login" />} />
+        <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     </Router>
-
-
     </>
+    
+   
   )
 }
 
-export default App
+export default App;

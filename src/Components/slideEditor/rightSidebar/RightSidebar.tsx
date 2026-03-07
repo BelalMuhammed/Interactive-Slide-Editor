@@ -21,7 +21,7 @@ const RightSidebar = (props: Props) => {
   const [searchTerm, setSearchTerm] = useState('');
 
   useEffect(() => {
-    dispatch(fetchSlides({ page: 1, name: searchTerm }));
+    dispatch(fetchSlides({  name: searchTerm }));
   }, [dispatch]);
 
   useEffect(() => {
@@ -32,7 +32,7 @@ const RightSidebar = (props: Props) => {
 
   const handleSearch = () => {
     console.log("Searching for:", searchTerm);
-    dispatch(fetchSlides({ page: 1, name: searchTerm }));
+    dispatch(fetchSlides({  name: searchTerm }));
   };
 
   return (

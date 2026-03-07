@@ -1,32 +1,33 @@
 
 
-
 import { faEdit, faSearch } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import "./SlideList.css";
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useNavigate } from 'react-router-dom'; // إضافة useNavigate للتنقل
+import { useNavigate } from 'react-router-dom';
 import type { AppDispatch, RootState } from '../../store/store';
 import { fetchSlides, setCurrentPage } from '../../features/slides/slidesSlice';
 
 const SlideList = () => {
-  const navigate = useNavigate(); // تعريف الـ navigate
+  const navigate = useNavigate();
   const dispatch = useDispatch<AppDispatch>();
   const { list, loading, error, totalCount, currentPage } = useSelector((state: RootState) => state.slides);
 
   const [searchTerm, setSearchTerm] = useState('');
-  const itemsPerPage = 5; // نفس الـ limit الموجود في الباك اند
-  const totalPages = Math.ceil(totalCount / itemsPerPage);
+  const itemsPerPage = 5; 
 
-  // استدعاء البيانات عند تغيير الصفحة أو البحث
+  const totalPages = Math.ceil(totalCount / itemsPerPage) || 1;
+
+
   useEffect(() => {
-    dispatch(fetchSlides({ page: currentPage, name: searchTerm }));
+    dispatch(fetchSlides({ page: currentPage, limit: itemsPerPage, name: searchTerm }));
   }, [dispatch, currentPage]);
 
   const handleSearch = () => {
-    dispatch(setCurrentPage(1)); // ارجع لصفحة 1 عند البحث
-    dispatch(fetchSlides({ page: 1, name: searchTerm }));
+   
+    dispatch(setCurrentPage(1));
+    dispatch(fetchSlides({ page: 1, limit: itemsPerPage, name: searchTerm }));
   };
 
   const goToPage = (page: number) => {
@@ -35,7 +36,6 @@ const SlideList = () => {
     }
   };
 
-  // دالة التعامل مع ضغطة زرار الـ Edit
   const handleEdit = (id: string | number) => {
     navigate(`/SlideEditor/${id}`);
   };
@@ -55,7 +55,7 @@ const SlideList = () => {
               placeholder="Search by name..." 
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              onKeyPress={(e) => e.key === 'Enter' && handleSearch()}
+              onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
             />
           </div>
           <div className="col-md-3 mt-3 mt-md-0">
@@ -100,26 +100,32 @@ const SlideList = () => {
         </div>
       )}
 
-      {/* Pagination الديناميكي */}
+   
       <nav className="mt-5 d-flex justify-content-between align-items-center">
         <div className="text-muted small">
-          Showing {list.length} of {totalCount} results
+          Showing <b>{list.length}</b> of <b>{totalCount}</b> results
         </div>
-        <ul className="pagination pagination-sm gap-1">
-          <li className={`page-item ${currentPage === 1 ? 'disabled' : ''}`}>
-            <span className="page-link cursor-pointer" onClick={() => goToPage(currentPage - 1)}>Previous</span>
-          </li>
-          
-          {[...Array(totalPages)].map((_, i) => (
-            <li key={i} className={`page-item ${currentPage === i + 1 ? 'active' : ''}`}>
-              <span className="page-link cursor-pointer" onClick={() => goToPage(i + 1)}>{i + 1}</span>
+        
+        {totalPages > 1 && (
+          <ul className="pagination pagination-sm gap-1 mb-0">
+           
+            <li className={`page-item ${currentPage === 1 ? 'disabled' : ''}`}>
+              <button className="page-link" onClick={() => goToPage(currentPage - 1)}>Previous</button>
             </li>
-          ))}
+            
+         
+            {[...Array(totalPages)].map((_, i) => (
+              <li key={i} className={`page-item ${currentPage === i + 1 ? 'active' : ''}`}>
+                <button className="page-link" onClick={() => goToPage(i + 1)}>{i + 1}</button>
+              </li>
+            ))}
 
-          <li className={`page-item ${currentPage === totalPages ? 'disabled' : ''}`}>
-            <span className="page-link cursor-pointer" onClick={() => goToPage(currentPage + 1)}>Next</span>
-          </li>
-        </ul>
+      
+            <li className={`page-item ${currentPage === totalPages ? 'disabled' : ''}`}>
+              <button className="page-link" onClick={() => goToPage(currentPage + 1)}>Next</button>
+            </li>
+          </ul>
+        )}
       </nav>
     </div>
   );

@@ -40,3 +40,66 @@
 .btn-save svg {
   color: #4a5568; /* لون الأيقونة */
 }
+
+.preview-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4); /* خلفية رمادية شفافة كما في الصورة */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+}
+
+.preview-modal-content {
+  background: white;
+  padding: 30px;
+  border-radius: 20px; /* زوايا دائرية كبيرة كما بالديزاين */
+  width: 500px;
+  max-width: 90%;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.preview-modal-header h2 {
+  color: #1a2b4b; /* لون أزرق داكن */
+  font-weight: 800;
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+.preview-image-container {
+  border: 1px solid #eee;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.preview-image-container img {
+  width: 100%;
+  display: block;
+}
+
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #999;
+}
+
+.btn-confirm {
+  background-color: #1a2b4b;
+  color: white;
+  border: none;
+  padding: 10px 30px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
