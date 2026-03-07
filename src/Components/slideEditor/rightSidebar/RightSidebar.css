@@ -14,3 +14,12 @@
   background-color: #e6e6e6;
   cursor: pointer;
 }
+
+.selected-card {
+  background-color: #e6e6e6 !important;
+  transition: 0.3s;
+}
+
+.slideCard:hover {
+  background-color: #e6e6e6;
+}

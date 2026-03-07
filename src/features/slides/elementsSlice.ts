@@ -11,6 +11,9 @@ interface SlideElement {
   z: number;
   width: string | number;
   height: string | number;
+  z_index?: number;
+  font_size?: number;
+  color?: string;
 }
 
 interface ElementsState {
@@ -59,6 +62,13 @@ const elementsSlice = createSlice({
     deleteElement: (state, action: PayloadAction<string>) => {
       state.items = state.items.filter((item) => item.id !== action.payload);
     },
+    setSlideContent: (
+      state,
+      action: PayloadAction<{ items: any[]; background: string }>,
+    ) => {
+      state.items = action.payload.items;
+      state.backgroundUrl = action.payload.background;
+    },
   },
 });
 
@@ -68,6 +78,7 @@ export const {
   updateElementPosition,
   updateElementSize,
   deleteElement,
+  setSlideContent,
 } = elementsSlice.actions;
 
 export default elementsSlice.reducer;

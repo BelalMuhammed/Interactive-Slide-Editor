@@ -1,83 +1,155 @@
-import React, { useState } from 'react'
+// import React, { useEffect, useState } from 'react'
+// import LeftSidebar from '../../Components/slideEditor/leftSidebar/LeftSidebar'
+// import WorkArea from '../../Components/slideEditor/workArea/WorkArea'
+// import RightSidebar from '../../Components/slideEditor/rightSidebar/RightSidebar'
+// import SlideList from '../../Components/slideEditor/slideList/SlideList'
+// // import ContextMenu from '../../Components/slideEditor/contextMenu/contextMenu'
+// import Navbar from '../../Components/Navbar/Navbar'
+// import Toolbar from '../../Components/Toolbar/Toolbar'
+
+// type Props = {}
+
+
+
+//   const slides = [
+//     {
+//       id: 1,
+//       title: "slide 1",
+//       thumbnail: "https://picsum.photos/200/120"
+//     },
+//     {
+//       id: 2,
+//       title: "slide 2",
+//       thumbnail: "https://picsum.photos/200/120"
+//     }
+//   ]
+
+
+  
+   
+
+// const SlideEditor = (props: Props) => {
+
+//    useEffect(()=>{
+ 
+//     console.log("Check Env:", import.meta.env.VITE_API_BASE_URL);
+//    },[])
+
+//   return (
+//     <>
+
+
+//  <div className="d-flex justify-content-center w-100 vh-100 SlideEditor-bg overflow-hidden">
+//       <div style={{ maxWidth: 1400, width: "100%" }} className="position-relative d-flex">
+        
+//         {/* الجزء الأيسر والأوسط (Toolbar + WorkArea) */}
+//         <div className="flex-grow-1 d-flex flex-column h-100 shadow-sm">
+//           {/* الـ Toolbar مكانه هنا فوق الـ Left Sidebar والـ WorkArea */}
+//           <Toolbar />
+
+//           <div className="d-flex flex-grow-1 overflow-hidden">
+//             {/* Left Sidebar */}
+//             <div className="d-none d-md-block flex-shrink-0 border-end" style={{ minWidth: 260, maxWidth: 400 }}>
+//               <LeftSidebar />
+//             </div>
+
+//             {/* Work Area */}
+//             <WorkArea />
+//           </div>
+//         </div>
+
+//         {/* Right Sidebar (Search Bar) */}
+//         {/* لاحظ الـ z-index هنا عشان يظهر فوق الـ Toolbar */}
+//         <div 
+//           className="d-none d-lg-block flex-shrink-0 bg-white shadow" 
+//           style={{ 
+//             minWidth: 260, 
+//             maxWidth: 300, 
+//             zIndex: 100, // عشان يغطي البار
+//             height: '100vh',
+//             borderLeft: '1px solid #eee'
+//           }}
+//         >
+//           <RightSidebar />
+//         </div>
+//       </div>
+//     </div>
+
+//     </>
+//   )
+// }
+
+// export default SlideEditor
+
+import React, { useEffect } from 'react'
+import { useParams } from 'react-router-dom'
+import { useDispatch, useSelector } from 'react-redux'
+import { fetchSlideById, clearCurrentSlide } from '../../features/slides/currentSlideSlice'
+import { setSlideContent } from '../../features/slides/elementsSlice'
+import type { AppDispatch, RootState } from '../../store/store'
+
+// Components
 import LeftSidebar from '../../Components/slideEditor/leftSidebar/LeftSidebar'
 import WorkArea from '../../Components/slideEditor/workArea/WorkArea'
 import RightSidebar from '../../Components/slideEditor/rightSidebar/RightSidebar'
-import SlideList from '../../Components/slideEditor/slideList/SlideList'
-// import ContextMenu from '../../Components/slideEditor/contextMenu/contextMenu'
-import Navbar from '../../Components/Toolbar/Navbar'
+import Toolbar from '../../Components/Toolbar/Toolbar'
 
-type Props = {}
+const SlideEditor = () => {
+  const { id } = useParams<{ id: string }>();
+  const dispatch = useDispatch<AppDispatch>();
+  
+  const { data: currentSlide, loading, error } = useSelector(
+    (state: RootState) => state.currentSlide
+  );
 
-// const [contextMenu, setContextMenu] = useState({
-//     visible: false,
-//     x: 0,
-//     y: 0
-//   })
-
-  const slides = [
-    {
-      id: 1,
-      title: "slide 1",
-      thumbnail: "https://picsum.photos/200/120"
-    },
-    {
-      id: 2,
-      title: "slide 2",
-      thumbnail: "https://picsum.photos/200/120"
+  // تحديث الـ Elements Slice بمجرد وصول بيانات السلايد
+  useEffect(() => {
+    if (currentSlide) {
+      const slide = currentSlide as any; // لتجاوز خطأ التايب سكريبت في الوصول للخصائص
+      dispatch(setSlideContent({
+        items: slide.elements || [],
+        background: slide.background_image || ''
+      }));
     }
-  ]
+  }, [currentSlide, dispatch]);
 
-  
-    const handleRightClick = (
-    e: React.MouseEvent
-  ) => {
-    e.preventDefault()
+  // جلب البيانات من الـ API عند الدخول
+  useEffect(() => {
+    if (id) {
+      dispatch(fetchSlideById(id));
+    }
+    return () => {
+      dispatch(clearCurrentSlide());
+    };
+  }, [id, dispatch]);
 
-  
-  }
+  if (loading) return (
+    <div className="vh-100 d-flex justify-content-center align-items-center"><div className="spinner-border text-primary"></div></div>
+  );
 
-const SlideEditor = (props: Props) => {
+  if (error) return (
+    <div className="alert alert-danger m-5">Error: {error}</div>
+  );
+
   return (
-    <>
-   {/* <Navbar/> */}
-<div className="d-flex justify-content-center vw-100 vh-100 SlideEditor-bg">
-  <div style={{ maxWidth: 1200, width: "100%" }}>
-      <div className="d-flex flex-column vh-100 " onContextMenu={handleRightClick}>
-      
-      {/* Main Editor Area */}
-      <div className="d-flex flex-grow-1 overflow-hidden">
-
-        {/* Left Sidebar */}
-        <div className="d-none d-md-block flex-shrink-0" style={{ minWidth: 220, maxWidth: 400 }}>
-          <LeftSidebar />
+    <div className="d-flex justify-content-center w-100 vh-100 SlideEditor-bg overflow-hidden">
+      <div style={{ maxWidth: 1400, width: "100%" }} className="position-relative d-flex">
+        <div className="flex-grow-1 d-flex flex-column h-100 shadow-sm">
+          <Toolbar />
+          <div className="d-flex flex-grow-1 overflow-hidden">
+            <div className="d-none d-md-block flex-shrink-0 border-end" style={{ minWidth: 260, maxWidth: 400 }}>
+              <LeftSidebar />
+            </div>
+            {/* تم حذف البروبس slideData لأنها بتسبب أيرور والـ WorkArea بتقرأ من الـ Store */}
+            <WorkArea /> 
+          </div>
         </div>
-
-        {/* Work Area */}
-       <WorkArea></WorkArea>
-
-        {/* Right Sidebar */}
-        <div className="d-none d-md-block flex-shrink-0" style={{ minWidth: 200, maxWidth: 260 }}>
+        <div className="d-none d-lg-block flex-shrink-0 bg-white shadow" style={{ minWidth: 260, maxWidth: 300, zIndex: 100 }}>
           <RightSidebar />
         </div>
-
       </div>
-
-      {/* Slide List */}
-      {/* <div className="border-top">
-        <SlideList slides={slides} />
-      </div> */}
-
-      {/* Context Menu */}
-      {/* <ContextMenu {...contextMenu} /> */}
     </div>
-
-  </div>
-</div>
-
- 
-
-    </>
   )
 }
 
-export default SlideEditor
+export default SlideEditor;

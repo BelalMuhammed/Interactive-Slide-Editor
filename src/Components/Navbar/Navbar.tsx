@@ -8,8 +8,8 @@ type Props = {}
 const Navbar = (props: Props) => {
   return (
     <>
-    <nav className="navbar navbar-dark px-4" style={{ backgroundColor: '#28335B', height: '70px' }}>
-      <div className="container-fluid d-flex justify-content-end align-items-center">
+    <nav className="navbar navbar-dark p-0" style={{ backgroundColor: '#28335B', height: '70px' }}>
+      <div className="container p-0 d-flex justify-content-end align-items-center">
         
         {/* الجزء الخاص ببيانات المستخدم */}
         <div className="d-flex align-items-center text-white me-4">

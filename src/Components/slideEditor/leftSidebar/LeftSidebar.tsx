@@ -1,45 +1,4 @@
-// import React from 'react'
-// import './LeftSidebar.css'
-// // import Editor from 'react-simple-wysiwyg';
-// import ImageUploadSection from '../../ImageUploadSection/ImageUploadSection';
-// import TextUploadSection from '../../textUploadSection/TextUploadSection';
-// // import TextUploadSection from '../../textUploadSection/TextUploadSection';
 
-
-// type Props = {}
-
-
-// const LeftSidebar = (props: Props) => {
-
-
-
-
-
-//   return (
-
-//     <>
-//       <div className="  p-3 border-end flex-shrink-0 position-relative" style={{ width: 380 }}>
-//       <h5 className="mb-3 text-center">ADD ELEMENT</h5>
-
-//       <div className="mb-3 d-flex justify-content-between gap-2 flex-wrap">
-//         <button className="leftsidebar-btn ms-2">Text</button>
-//         <button className="leftsidebar-btn me-2">Image</button>
-//       </div>
-
-// <TextUploadSection/>
-// <ImageUploadSection/>
- 
-
-//       <button className="btn add-btn text-white w-100">
-//         ADD
-//       </button>
-//     </div>
-//     </>
-  
-//   )
-// }
-
-// export default LeftSidebar
 
 import React, { useState } from 'react'
 import './LeftSidebar.css'
