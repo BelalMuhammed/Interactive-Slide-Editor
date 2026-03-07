@@ -1,0 +1,113 @@
+/* الألوان والمتغيرات */
+:root {
+  --primary-navy: #2c3e5e;
+  --accent-gold: #d9a435;
+}
+
+/* خلفية الصفحة كاملة */
+.login-wrapper {
+  min-height: 100vh;
+  background-color: #fff; /* أو أي لون خلفية تفضله */
+}
+
+/* تصميم الكارت (نفس انحناءات الصورة) */
+.login-card {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 40px; /* Border radius كبير زي الديزاين */
+  border: 1px solid #f0f0f0;
+  background-color: #ffffff;
+}
+
+.login-title {
+  color: var(--primary-navy);
+  font-size: 2.5rem;
+  font-weight: 500;
+}
+
+.login-label {
+  color: var(--primary-navy);
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+/* تنسيق الـ Input */
+.login-input {
+  border: 1px solid #ced4da;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.login-input:focus {
+  box-shadow: none;
+  border-color: var(--accent-gold);
+}
+
+.input-group-text {
+  border-radius: 0 8px 8px 0;
+  cursor: pointer;
+}
+
+/* زر تسجيل الدخول الذهبي */
+.login-btn {
+  background-color: var(--accent-gold);
+  border: none;
+  border-radius: 10px;
+  font-size: 1.2rem;
+  transition: 0.3s;
+}
+
+.login-btn:hover {
+  background-color: #c4932d;
+}
+
+.forgot-password-link {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.forgot-password-link:hover {
+  color: var(--primary-navy);
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+/* Responsive التعديلات للموبايل */
+@media (max-width: 576px) {
+  .login-card {
+    margin: 20px;
+    padding: 30px !important;
+    border-radius: 30px;
+  }
+  .login-title {
+    font-size: 2rem;
+  }
+}
+
+/* إخفاء أيقونة العين التلقائية في متصفح إيدج (Edge) */
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
+
+/* إخفاء أيقونات المتصفحات الأخرى لو ظهرت */
+input::-webkit-contacts-auto-fill-button,
+input::-webkit-credentials-auto-fill-button {
+  visibility: hidden;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+}
+
+/* تأكد من أن الـ input-group-text لا يغطي الأيقونة */
+.input-group .login-input {
+  border-right: none;
+}
+
+.input-group-text {
+  border-left: none;
+  border-top-right-radius: 8px !important; /* حسب الـ radius بتاعك */
+  border-bottom-right-radius: 8px !important;
+}

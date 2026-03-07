@@ -12,31 +12,32 @@ A professional, high-performance Front-End application built with **React 19**, 
 
 ## 🛠️ Tech Stack & Tools
 
-* **Core:** React 19 with TypeScript (Type Safety & Scalable Architecture).
-* **State Management:** Redux Toolkit (Slices, Async Thunks for API handling).
-* **Form Handling:** React Hook Form (Performance-optimized validation).
-* **Styling:** Bootstrap 5, Custom CSS3, FontAwesome Icons.
-* **Notifications:** React Hot Toast (Custom interactive toasts & modals).
-* **Navigation:** React Router DOM v6.
+- **Core:** React 19 with TypeScript (Type Safety & Scalable Architecture).
+- **State Management:** Redux Toolkit (Slices, Async Thunks for API handling).
+- **Form Handling:** React Hook Form (Performance-optimized validation).
+- **Styling:** Bootstrap 5, Custom CSS3, FontAwesome Icons.
+- **Notifications:** React Hot Toast (Custom interactive toasts & modals).
+- **Navigation:** React Router DOM v6.
 
 ---
 
 ## ✨ Key Features
 
-* **Interactive Slide Editor:** Dynamic dashboard for managing and editing slides with real-time state updates.
-* **Secure Authentication:** Integrated login flow with Redux-managed authentication states.
-* **Advanced Password Reset:** Multi-step validation (Uppercase, Numbers, Special characters) with real-time password matching.
-* **Modern UI/UX:** Custom-built success modals and toast notifications for a seamless experience.
-* **Responsive Design:** Fully compatible with Desktop, Tablet, and Mobile screens.
-* **Code Quality:** Clean, modular architecture adhering to TypeScript best practices.
+- **Interactive Slide Editor:** Dynamic dashboard for managing and editing slides with real-time state updates.
+- **Secure Authentication:** Integrated login flow with Redux-managed authentication states.
+- **Advanced Password Reset:** Multi-step validation (Uppercase, Numbers, Special characters) with real-time password matching.
+- **Modern UI/UX:** Custom-built success modals and toast notifications for a seamless experience.
+- **Responsive Design:** Fully compatible with Desktop, Tablet, and Mobile screens.
+- **Code Quality:** Clean, modular architecture adhering to TypeScript best practices.
 
 ---
 
 ## 🔐 Demo Credentials
+
 Use the following credentials to access the protected dashboard and explore the slide editor:
 
-* **Email:** `belalmuhammad950@gmail.com`
-* **Password:** `SecureP@ssw0rd123`
+- **Email:** `belalmuhammad950@gmail.com`
+- **Password:** `SecureP@ssw0rd123`
 
 ---
 
@@ -45,10 +46,13 @@ Use the following credentials to access the protected dashboard and explore the 
 Follow these steps to get the project running on your local machine:
 
 ### 1. Prerequisites
+
 Ensure you have **Node.js** (v18.0.0 or higher recommended) installed on your system.
-* [Download Node.js](https://nodejs.org/)
+
+- [Download Node.js](https://nodejs.org/)
 
 ### 2. Installation
+
 Clone the repository and install the necessary dependencies:
 
 ```bash
@@ -64,4 +68,4 @@ npm install
 # 4. Running the ApplicationOnce the installation is complete, start the development server:Bash# Run the app in development mode
 
 npm run dev
-
+```

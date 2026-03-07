@@ -1,0 +1,51 @@
+/* إطار يظهر لما اليوزر يقف بالماوس على العنصر */
+.rnd-element:hover {
+  border: 1px dashed #d9a435 !important;
+}
+
+/* أجبر أي نص جوه الـ Rnd إنه يتجاوب مع الحجم */
+.resizable-text-content * {
+  margin: 0 !important;
+  padding: 0 !important;
+  /* لو محتاج النص يملأ المساحة طولياً وعرضياً بشكل مطاطي */
+  /* font-size: inherit; */
+}
+
+.rnd-element:hover {
+  border: 1px dashed #d9a435 !important;
+}
+
+/* عشان مقابض الـ Resize تظهر بشكل أوضح */
+.react-resizable-handle {
+  width: 10px !important;
+  height: 10px !important;
+  background: #2c3e5e !important;
+  border-radius: 50%;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 10px 15px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.menu-item svg {
+  width: 16px; /* توحيد حجم الأيقونات */
+  text-align: center;
+}
+
+.menu-item:hover {
+  background-color: #f8f9fa;
+}
+
+.menu-item.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.text-danger:hover {
+  background-color: #fff5f5;
+}

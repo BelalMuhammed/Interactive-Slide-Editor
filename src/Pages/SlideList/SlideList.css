@@ -1,0 +1,133 @@
+/* 1. الألوان الأساسية والمتغيرات */
+:root {
+  --primary-navy: #2c3e5e;
+  --accent-gold: #d9a435;
+  --bg-gray: #f2f2f2;
+  --cell-bg: #f8f9fa;
+}
+
+/* 2. العناصر العامة */
+.page-title {
+  color: var(--primary-navy);
+  font-weight: 500;
+}
+
+.search-card {
+  background-color: var(--bg-gray);
+  border-radius: 15px;
+}
+
+.search-btn {
+  background-color: var(--accent-gold);
+  border: none;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.search-btn:hover {
+  background-color: #c4932d;
+}
+
+/* 3. هيكل الجدول (الصفوف والخلايا) */
+.header-cell,
+.data-cell {
+  height: 50px;
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+  padding: 0 20px;
+  margin: 0;
+  white-space: nowrap; /* يمنع نزول النص لسطر جديد */
+}
+
+.header-cell {
+  background-color: var(--primary-navy);
+  color: white;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.data-cell {
+  background-color: var(--cell-bg);
+  color: #333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.justify-content-center {
+  justify-content: center;
+}
+
+.action-icon {
+  font-size: 1.2rem;
+  transition: color 0.2s;
+}
+
+.action-icon:hover {
+  color: var(--primary-navy) !important;
+}
+
+/* 4. التحكم في السكرول والـ Layout */
+.flex-nowrap {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+}
+
+.table-responsive-wrapper {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ستايل السكرول بار */
+.table-responsive-wrapper::-webkit-scrollbar {
+  height: 6px;
+}
+.table-responsive-wrapper::-webkit-scrollbar-thumb {
+  background: var(--primary-navy);
+  border-radius: 10px;
+}
+.table-responsive-wrapper::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+/* 5. الـ Media Queries (التحكم في الشاشات) */
+
+/* الشاشات الكبيرة (Desktop) */
+@media (min-width: 992px) {
+  .table-responsive-wrapper {
+    overflow-x: visible;
+  }
+  .custom-table-layout {
+    min-width: 100%;
+  }
+}
+
+/* الشاشات الصغيرة (Mobile & Tablets) */
+@media (max-width: 991px) {
+  .table-responsive-wrapper {
+    overflow-x: auto;
+    padding-bottom: 15px;
+  }
+
+  .custom-table-layout {
+    min-width: 800px; /* العرض الثابت لمنع انضغاط الجدول */
+  }
+
+  .data-cell,
+  .header-cell {
+    font-size: 0.85rem;
+    padding: 0 10px;
+  }
+}
+
+/* 6. الـ Pagination */
+.page-link {
+  background-color: transparent !important;
+  border: none !important;
+  color: #666 !important;
+}
+
+.page-item.active .page-link {
+  background-color: var(--primary-navy) !important;
+  color: white !important;
+  border-radius: 4px;
+}
