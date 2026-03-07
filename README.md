@@ -57,7 +57,7 @@ Clone the repository and install the necessary dependencies:
 
 ```bash
 # 1. Clone the repository
-git clone [https://github.com/BelalMuhammed/Interactive-Slide-Editor.git](https://github.com/BelalMuhammed/Interactive-Slide-Editor.git)
+git clone https://github.com/BelalMuhammed/Interactive-Slide-Editor.git
 
 # 2. Navigate into the project folder
 cd Interactive-Slide-Editor
