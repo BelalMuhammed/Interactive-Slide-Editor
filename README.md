@@ -1,73 +1,66 @@
-# React + TypeScript + Vite
+# 🎬 Interactive Slide Editor & Auth System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A professional, high-performance Front-End application built with **React 19**, **TypeScript**, and **Redux Toolkit**. This project demonstrates an interactive slide management interface alongside a robust authentication flow, including advanced form handling and state management.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## ⚠️ Important Development Notes
 
-## React Compiler
+> **Mock API Implementation:** > Please note that a **Base URL** for the backend was not provided. To ensure a fully functional demonstration, I implemented a **Mock API** layer and custom `AsyncThunks` to simulate real-world server requests, handling authentication states, success/error responses, and data persistence locally.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🛠️ Tech Stack & Tools
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+* **Core:** React 19 with TypeScript (Type Safety & Scalable Architecture).
+* **State Management:** Redux Toolkit (Slices, Async Thunks for API handling).
+* **Form Handling:** React Hook Form (Performance-optimized validation).
+* **Styling:** Bootstrap 5, Custom CSS3, FontAwesome Icons.
+* **Notifications:** React Hot Toast (Custom interactive toasts & modals).
+* **Navigation:** React Router DOM v6.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## ✨ Key Features
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+* **Interactive Slide Editor:** Dynamic dashboard for managing and editing slides with real-time state updates.
+* **Secure Authentication:** Integrated login flow with Redux-managed authentication states.
+* **Advanced Password Reset:** Multi-step validation (Uppercase, Numbers, Special characters) with real-time password matching.
+* **Modern UI/UX:** Custom-built success modals and toast notifications for a seamless experience.
+* **Responsive Design:** Fully compatible with Desktop, Tablet, and Mobile screens.
+* **Code Quality:** Clean, modular architecture adhering to TypeScript best practices.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 🔐 Demo Credentials
+Use the following credentials to access the protected dashboard and explore the slide editor:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+* **Email:** `belalmuhammad950@gmail.com`
+* **Password:** `SecureP@ssw0rd123`
+
+---
+
+## 🚀 Getting Started (Setup & Run)
+
+Follow these steps to get the project running on your local machine:
+
+### 1. Prerequisites
+Ensure you have **Node.js** (v18.0.0 or higher recommended) installed on your system.
+* [Download Node.js](https://nodejs.org/)
+
+### 2. Installation
+Clone the repository and install the necessary dependencies:
+
+```bash
+# 1. Clone the repository
+git clone [https://github.com/BelalMuhammed/Interactive-Slide-Editor.git](https://github.com/BelalMuhammed/Interactive-Slide-Editor.git)
+
+# 2. Navigate into the project folder
+cd Interactive-Slide-Editor
+
+# 3. Install all dependencies
+npm install
+
+# 4. Running the ApplicationOnce the installation is complete, start the development server:Bash# Run the app in development mode
+
+npm run dev
